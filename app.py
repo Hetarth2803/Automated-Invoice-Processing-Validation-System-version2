@@ -84,15 +84,8 @@ st.write(
     "and you get a summary table you can download."
 )
 
-# Sidebar: API key and a short explanation of the statuses
+# Sidebar: a short explanation of the statuses
 with st.sidebar:
-    st.header("Settings")
-    api_key = st.text_input(
-        "NVIDIA API key",
-        value=extraction.API_KEY,
-        type="password",
-        help="Not needed if the NVIDIA_API_KEY environment variable is already set.",
-    )
     st.header("Status meaning")
     st.markdown(
         "- **VALID**: all checks passed\n"
@@ -108,11 +101,13 @@ uploaded_files = st.file_uploader(
 
 # Step 2: run
 if st.button("Extract and Validate", type="primary", disabled=not uploaded_files):
-    if not api_key:
-        st.error("Please enter your NVIDIA API key in the sidebar.")
+    if not extraction.API_KEY:
+        st.error(
+            "No API key found. Set the NVIDIA_API_KEY environment variable "
+            "or paste the key into API_KEY in extraction.py."
+        )
         st.stop()
 
-    extraction.API_KEY = api_key  # the extractor reads the key from this module
     progress = st.progress(0.0, text="Starting...")
     st.session_state["df"] = process_invoices(uploaded_files, progress)
     progress.empty()
