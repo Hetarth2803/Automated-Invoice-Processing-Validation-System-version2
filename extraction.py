@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 
 # Set the NVIDIA_API_KEY environment variable (recommended), or paste the key
 # between the quotes below. Never share a file that contains a real key.
-API_KEY = os.getenv("NVIDIA_API_KEY", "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")
+API_KEY = os.getenv("NVIDIA_API_KEY", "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")
 BASE_URL = "https://integrate.api.nvidia.com/v1"
 MODEL_NAME = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
